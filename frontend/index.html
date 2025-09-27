@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student-Mentor Matching Platform</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>MentorMatch</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link" onclick="showSection('home')">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#student" class="nav-link" onclick="showSection('student')">
+                        <i class="fas fa-user-graduate"></i> Student
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#mentor" class="nav-link" onclick="showSection('mentor')">
+                        <i class="fas fa-chalkboard-teacher"></i> Mentor
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#chat" class="nav-link" onclick="showSection('chat')">
+                        <i class="fas fa-comments"></i> Chat
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#matches" class="nav-link" onclick="showSection('matches')">
+                        <i class="fas fa-heart"></i> Matches
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Connect. Learn. Grow.</h1>
+                <p>Find the perfect mentor to guide your academic and professional journey</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('student')">
+                        <i class="fas fa-user-plus"></i> Join as Student
+                    </button>
+                    <button class="btn btn-secondary" onclick="showSection('mentor')">
+                        <i class="fas fa-user-tie"></i> Become a Mentor
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="container">
+                <h2>Why Choose Our Platform?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI-Powered Matching</h3>
+                        <p>Our advanced algorithm matches you with mentors based on interests, skills, and goals</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h3>Real-time Chat</h3>
+                        <p>Connect instantly with your mentors through our integrated chat system</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Track Progress</h3>
+                        <p>Monitor your learning journey and celebrate milestones together</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Section -->
+    <section id="student" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-user-graduate"></i> Student Dashboard</h2>
+                <p>Register and find your perfect mentor</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Student Registration -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-plus"></i> Register as Student</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="studentRegForm">
+                            <div class="form-group">
+                                <label for="studentName">Full Name</label>
+                                <input type="text" id="studentName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentAge">Age</label>
+                                <input type="number" id="studentAge" name="age" min="16" max="50" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentCollege">College/University</label>
+                                <input type="text" id="studentCollege" name="college" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentYear">Academic Year</label>
+                                <select id="studentYear" name="year" required>
+                                    <option value="">Select Year</option>
+                                    <option value="Freshman">Freshman</option>
+                                    <option value="Sophomore">Sophomore</option>
+                                    <option value="Junior">Junior</option>
+                                    <option value="Senior">Senior</option>
+                                    <option value="Graduate">Graduate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentDegree">Degree/Field</label>
+                                <input type="text" id="studentDegree" name="degree" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-user-check"></i> Register Student
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Student Q&A -->
+                <div class="card" id="studentQACard" style="display: none;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-question-circle"></i> Tell Us About Yourself</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="studentQAForm">
+                            <input type="hidden" id="studentIdHidden" name="student_id">
+                            <div class="form-group">
+                                <label for="studentSkills">What are you good at?</label>
+                                <textarea id="studentSkills" name="skills" rows="3" 
+                                    placeholder="e.g., Python programming, data analysis, creative writing..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentProblems">What challenges are you facing?</label>
+                                <textarea id="studentProblems" name="problems" rows="3" 
+                                    placeholder="e.g., choosing career path, interview preparation, technical skills..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentInterests">What are your interests?</label>
+                                <textarea id="studentInterests" name="interests" rows="3" 
+                                    placeholder="e.g., machine learning, web development, entrepreneurship..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentJourney">Describe your journey so far</label>
+                                <textarea id="studentJourney" name="journey" rows="4" 
+                                    placeholder="Share your learning experiences, achievements, and goals..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentFamilyStatus">Family Background (Optional)</label>
+                                <textarea id="studentFamilyStatus" name="family_status" rows="2" 
+                                    placeholder="e.g., first-generation college student, family background..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="courseGuidance">Need course guidance? (Optional)</label>
+                                <textarea id="courseGuidance" name="course_guidance" rows="2" 
+                                    placeholder="Any specific courses or certifications you're considering..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Submit Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Find Matches -->
+                <div class="card" id="findMatchesCard" style="display: none;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-search"></i> Find Your Mentors</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Ready to find mentors who can guide you on your journey?</p>
+                        <button id="findMatchesBtn" class="btn btn-success">
+                            <i class="fas fa-heart"></i> Find My Matches
+                        </button>
+                        <div id="matchResults" class="match-results"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentor Section -->
+    <section id="mentor" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-chalkboard-teacher"></i> Mentor Dashboard</h2>
+                <p>Join our community of mentors and make a difference</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Mentor Registration -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-tie"></i> Become a Mentor</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="mentorRegForm">
+                            <div class="form-group">
+                                <label for="mentorName">Full Name</label>
+                                <input type="text" id="mentorName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mentorCollege">Institution/Company</label>
+                                <input type="text" id="mentorCollege" name="college" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mentorYear">Current Position</label>
+                                <select id="mentorYear" name="year" required>
+                                    <option value="">Select Position</option>
+                                    <option value="Student">Student</option>
+                                    <option value="Graduate Student">Graduate Student</option>
+                                    <option value="Alumni">Alumni</option>
+                                    <option value="Professional">Professional</option>
+                                    <option value="Senior Professional">Senior Professional</option>
+                                    <option value="Industry Expert">Industry Expert</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="mentorDegree">Degree/Specialization</label>
+                                <input type="text" id="mentorDegree" name="degree" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check-circle"></i> Register as Mentor
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Mentor Profile -->
+                <div class="card" id="mentorQACard" style="display: none;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-edit"></i> Complete Your Profile</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="mentorQAForm">
+                            <input type="hidden" id="mentorIdHidden" name="mentor_id">
+                            <div class="form-group">
+                                <label for="mentorSkills">Your Skills & Expertise</label>
+                                <textarea id="mentorSkills" name="skills" rows="3" 
+                                    placeholder="e.g., software development, data science, product management..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="mentorGuidance">What guidance can you provide?</label>
+                                <textarea id="mentorGuidance" name="guidance" rows="4" 
+                                    placeholder="e.g., career advice, technical skills, interview preparation..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="mentorInterests">Your Interests</label>
+                                <textarea id="mentorInterests" name="interests" rows="3" 
+                                    placeholder="e.g., AI/ML, startups, research, teaching..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="mentorJourney">Your Professional Journey</label>
+                                <textarea id="mentorJourney" name="journey" rows="4" 
+                                    placeholder="Share your career path, achievements, and lessons learned..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Complete Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section id="chat" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-comments"></i> Chat Assistant</h2>
+                <p>Get instant guidance from our AI mentor assistant</p>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-user-info">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Mentor Assistant</span>
+                        <span class="chat-status online">Online</span>
+                    </div>
+                    <button id="startChatBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start New Chat
+                    </button>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <i class="fas fa-robot"></i>
+                        <p>Hello! I'm your AI mentor assistant. Click "Start New Chat" to begin our conversation!</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container" id="chatInputContainer" style="display: none;">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chatInput" placeholder="Type your message here..." disabled>
+                        <button id="sendMessageBtn" class="btn btn-send" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Matches Section -->
+    <section id="matches" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-heart"></i> Your Matches</h2>
+                <p>Connect with mentors who share your interests and goals</p>
+            </div>
+
+            <div class="matches-container" id="matchesContainer">
+                <div class="no-matches">
+                    <i class="fas fa-search"></i>
+                    <h3>No matches yet</h3>
+                    <p>Complete your student profile and find your perfect mentors!</p>
+                    <button class="btn btn-primary" onclick="showSection('student')">
+                        <i class="fas fa-user-graduate"></i> Go to Student Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notifications -->
+    <div id="notifications" class="notifications"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script src="static/js/app.js"></script>
+</body>
+</html>
